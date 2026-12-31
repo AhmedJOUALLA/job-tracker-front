@@ -1,0 +1,1 @@
+export const STATUES = ['applied', 'interview', 'offer', 'rejected'];
