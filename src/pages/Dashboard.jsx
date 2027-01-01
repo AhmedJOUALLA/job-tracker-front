@@ -81,6 +81,7 @@ export default function Dashboard() {
               | {app.applied_at?.slice(0, 10)}
             </div>
             <button onClick={() => handleDelete(app.id)}>Delete</button>
+            <link to={`/applications/${app.id}/edit`}>Edit</link>
           </li>
         ))}
       </ul>
