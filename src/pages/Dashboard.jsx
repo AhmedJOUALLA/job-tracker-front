@@ -69,7 +69,7 @@ export default function Dashboard() {
             <br />
             <div>
               <select
-                value="{app.status}"
+                value={app.status}
                 onChange={(e) => handleStatusChange(app.id, e.target.value)}
               >
                 {STATUES.map((s) => (
@@ -81,7 +81,7 @@ export default function Dashboard() {
               | {app.applied_at?.slice(0, 10)}
             </div>
             <button onClick={() => handleDelete(app.id)}>Delete</button>
-            <link to={`/applications/${app.id}/edit`}>Edit</link>
+            <Link to={`/applications/${app.id}/edit`}>Edit</Link>
           </li>
         ))}
       </ul>
