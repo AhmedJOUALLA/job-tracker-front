@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { getApplications } from "../api/applications";
+import { deleteApplication, getApplications } from "../api/applications";
 import { Link } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { useEffect } from "react";
@@ -24,6 +24,16 @@ export default function Dashboard() {
     load();
   }, []);
 
+  const handleDelete = async (id) => {
+    if (!window.confirm('Delete this application?')) return;
+    try {
+      await deleteApplication(id);
+      setApplications((prev) => prev.filter((app) => app.id != id));
+    } catch {
+      setError('Could not delete this application');
+    }
+  }
+
   if (loading) return <p>Loading...</p>;
 
   return (
@@ -44,6 +54,8 @@ export default function Dashboard() {
             <p>
               {app.status} | {app.applied_at?.slice(0, 10)}
             </p>
+
+            <button onClick={() => handleDelete(app.id)} >Delete</button>
           </li>
         ))}
       </ul>
