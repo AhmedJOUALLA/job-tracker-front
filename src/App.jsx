@@ -1,10 +1,11 @@
 import { Navigate, Route, Routes } from "react-router-dom";
+import Layout from "./components/Layout";
+import ProtectedRoute from "./components/ProtectedRoute";
 import ApplicationCreate from "./pages/ApplicationCreate";
 import ApplicationEdit from "./pages/ApplicationEdit";
 import Dashboard from "./pages/Dashboard";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
-import ProtectedRoute from "./components/ProtectedRoute";
 
 function App() {
   return (
@@ -13,9 +14,11 @@ function App() {
       <Route path="/register" element={<Register />} />
 
       <Route element={<ProtectedRoute />}>
-        <Route path="/" element={<Dashboard />} />
-        <Route path="/applications/new" element={<ApplicationCreate />} />
-        <Route path="/applications/:id/edit" element={<ApplicationEdit />} />
+        <Route element={<Layout />}>
+          <Route path="/" element={<Dashboard />} />
+          <Route path="/applications/new" element={<ApplicationCreate />} />
+          <Route path="/applications/:id/edit" element={<ApplicationEdit />} />
+        </Route>
       </Route>
 
       <Route path="*" element={<Navigate to="/" replace />} />
