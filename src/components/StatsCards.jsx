@@ -1,4 +1,4 @@
-import { STATUSES } from '../constants';
+import { STATUES } from "../constants";
 
 export default function StatsCards({ stats }) {
   if (!stats) return null;
@@ -10,7 +10,7 @@ export default function StatsCards({ stats }) {
         <span className="stat-label">total</span>
       </div>
 
-      {STATUSES.map((status) => (
+      {STATUES.map((status) => (
         <div key={status} className={`stat-card stat-${status}`}>
           <span className="stat-number">{stats.by_status[status]}</span>
           <span className="stat-label">{status}</span>

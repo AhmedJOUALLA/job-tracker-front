@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import StatsCards from '../components/StatsCards';
-import { STATUSES } from '../constants';
+import { STATUES } from '../constants';
 import StatusBadge from '../components/StatusBadge';
 import {
   deleteApplication,
@@ -114,7 +114,7 @@ export default function Dashboard() {
   
       <div className="toolbar">
         <div className="filters">
-          {['', ...STATUSES].map((s) => (
+          {['', ...STATUES].map((s) => (
             <button
               key={s || 'all'}
               className={`pill ${statusFilter === s ? 'active' : ''}`}
@@ -161,7 +161,7 @@ export default function Dashboard() {
                     value={app.status}
                     onChange={(e) => handleStatusChange(app.id, e.target.value)}
                   >
-                    {STATUSES.map((s) => (
+                    {STATUES.map((s) => (
                       <option key={s} value={s}>{s}</option>
                     ))}
                   </select>
