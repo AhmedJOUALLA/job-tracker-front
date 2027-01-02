@@ -41,10 +41,11 @@ export default function ApplicationForm({
   };
 
   const fieldError = (name) =>
-    errors[name] && <small style={{ color: "red" }}>{errors[name][0]}</small>;
+    errors[name] && <small className="field-error">{errors[name][0]}</small>;
 
   return (
-    <form onSubmit={handleSubmit}>
+    <form className="form" onSubmit={handleSubmit}>
+      {errors.general && <p className="alert">{errors.general[0]}</p>}
       <input
         name="company"
         placeholder="Company"
@@ -98,7 +99,7 @@ export default function ApplicationForm({
       />
       {fieldError("notes")}
 
-      <button type="submit" disabled={submitting}>
+      <button className="btn btn-primary" type="submit" disabled={submitting}>
         {submitting ? "Saving..." : submitLabel}
       </button>
     </form>
