@@ -51,13 +51,17 @@ export default function ApplicationEdit() {
 
   return (
     <div>
-      <h1>Edit application</h1>
-      <ApplicationForm
-        initialValues={application}
-        onSubmit={handleSubmit}
-        submitLabel="Save"
-      />
-      <Link to="/">Back</Link>
+      <div className="page-head">
+        <h1>Edit application</h1>
+        <Link to="/" className="btn btn-ghost">Back</Link>
+      </div>
+      <div className="panel">
+        <ApplicationForm
+          initialValues={application}
+          onSubmit={handleSubmit}
+          submitLabel="Save"
+        />
+      </div>
     </div>
   );
 }
