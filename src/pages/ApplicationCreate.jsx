@@ -9,11 +9,16 @@ export default function ApplicationCreate() {
     await createApplication(data);
     navigate("/");
   };
+
   return (
     <div>
-      <h1>New application</h1>
-      <ApplicationForm onSubmit={handleSubmit} submitLabel="Create" />
-      <Link to="/">Back</Link>
+      <div className="page-head">
+        <h1>New application</h1>
+        <Link to="/" className="btn btn-ghost">Back</Link>
+      </div>
+      <div className="panel">
+        <ApplicationForm onSubmit={handleSubmit} submitLabel="Create" />
+      </div>
     </div>
   );
 }
