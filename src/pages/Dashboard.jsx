@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import StatsCards from '../components/StatsCards';
 import { STATUSES } from '../constants';
+import StatusBadge from '../components/StatusBadge';
 import {
   deleteApplication,
   getApplications,
@@ -11,7 +12,7 @@ import {
 } from '../api/applications';
 
 export default function Dashboard() {
-  const { user, logout } = useAuth();
+  const { user } = useAuth();
 
   const [applications, setApplications] = useState([]);
   const [stats, setStats] = useState(null);
@@ -99,65 +100,79 @@ export default function Dashboard() {
 
   return (
     <div>
-      <header>
-        <h1>Hello {user.name}</h1>
-        <button onClick={logout}>Logout</button>
-      </header>
-
-      <StatsCards stats={stats} />
-
-      <Link to="/applications/new">+ New application</Link>
-
-      <div style={{ margin: '1rem 0' }}>
-        {['', ...STATUSES].map((s) => (
-          <button
-            key={s || 'all'}
-            onClick={() => setStatusFilter(s)}
-            style={{ fontWeight: statusFilter === s ? 'bold' : 'normal' }}
-          >
-            {s || 'all'}
-          </button>
-        ))}
+      <div className="page-head">
+        <div>
+          <h1>Hello {user.name}</h1>
+          <p className="muted">Track your job applications in one place.</p>
+        </div>
+        <Link to="/applications/new" className="btn btn-primary">
+          + New application
+        </Link>
       </div>
-
-      <input
-        type="search"
-        placeholder="Search by company..."
-        value={search}
-        onChange={(e) => setSearch(e.target.value)}
-      />
-
-      {error && <p style={{ color: 'red' }}>{error}</p>}
-
+  
+      <StatsCards stats={stats} />
+  
+      <div className="toolbar">
+        <div className="filters">
+          {['', ...STATUSES].map((s) => (
+            <button
+              key={s || 'all'}
+              className={`pill ${statusFilter === s ? 'active' : ''}`}
+              onClick={() => setStatusFilter(s)}
+            >
+              {s || 'all'}
+            </button>
+          ))}
+        </div>
+  
+        <input
+          type="search"
+          className="search"
+          placeholder="Search by company..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
+      </div>
+  
+      {error && <p className="alert">{error}</p>}
+  
       {loading ? (
-        <p>Loading...</p>
+        <p className="muted">Loading...</p>
       ) : applications.length === 0 ? (
-        <p>
+        <p className="empty">
           {hasFilters
             ? 'No applications match your filters.'
-            : 'No applications yet.'}
+            : 'No applications yet. Add your first one!'}
         </p>
       ) : (
-        <ul>
+        <ul className="app-list">
           {applications.map((app) => (
-            <li key={app.id}>
-              <strong>{app.company}</strong> - {app.position}
-              <br />
-              <select
-                value={app.status}
-                onChange={(e) => handleStatusChange(app.id, e.target.value)}
-              >
-                {STATUSES.map((s) => (
-                  <option key={s} value={s}>
-                    {s}
-                  </option>
-                ))}
-              </select>
-              {' | '}
-              {app.applied_at?.slice(0, 10)}
-              <br />
-              <Link to={`/applications/${app.id}/edit`}>Edit</Link>{' '}
-              <button onClick={() => handleDelete(app.id)}>Delete</button>
+            <li key={app.id} className="app-card">
+              <div>
+                <h3>{app.company}</h3>
+                <p className="muted">{app.position}</p>
+                <p className="meta">Applied on {app.applied_at?.slice(0, 10)}</p>
+              </div>
+  
+              <div className="app-side">
+                <StatusBadge status={app.status} />
+                <div className="actions">
+                  <select
+                    value={app.status}
+                    onChange={(e) => handleStatusChange(app.id, e.target.value)}
+                  >
+                    {STATUSES.map((s) => (
+                      <option key={s} value={s}>{s}</option>
+                    ))}
+                  </select>
+                  <Link to={`/applications/${app.id}/edit`} className="btn btn-ghost">
+                    Edit
+                  </Link>
+                  <button className="btn btn-danger" onClick={() => handleDelete(app.id)}>
+                    Delete
+                  </button>
+                </div>
+              </div>
             </li>
           ))}
         </ul>
