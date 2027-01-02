@@ -1,16 +1,55 @@
-# React + Vite
+# Job Tracker (Front-end)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A React application to track job and internship applications in one place.
+It consumes the [Job Tracker API](https://github.com/AhmedJOUALLA/job-tracker-api) built with Laravel.
 
-Currently, two official plugins are available:
+## Screenshots
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+| Dashboard | Login |
+|---|---|
+| ![Dashboard](docs/dashboard.png) | ![Login](docs/login.png) |
 
-## React Compiler
+| Add an application | Edit an application |
+|---|---|
+| ![Add](docs/add.png) | ![Edit](docs/edit.png) |
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Features
 
-## Expanding the ESLint configuration
+- Register, log in, and log out (token authentication)
+- Protected routes: private pages redirect to the login page
+- Persistent session: stay logged in after a page refresh
+- List, create, edit, and delete applications
+- Change an application's status directly from the list
+- Filter by status (`applied`, `interview`, `offer`, `rejected`)
+- Search by company name, debounced to limit API calls
+- Statistics cards (total and count per status)
+- API validation errors displayed under each field
+- Loading, empty, and error states
+- Responsive layout
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Tech stack
+
+| Tool | Usage |
+|---|---|
+| React | UI components and state |
+| Vite | Dev server and build tool |
+| React Router | Pages and protected routes |
+| Axios | HTTP client with an interceptor that attaches the token |
+| Context API | Global authentication state |
+| Plain CSS | Styling with CSS variables |
+
+## Getting started
+
+### Requirements
+
+- Node.js (recent LTS)
+- [Job Tracker API](https://github.com/AhmedJOUALLA/job-tracker-api) running locally with CORS enabled for `http://localhost:5173`
+
+### Installation
+
+```bash
+git clone [https://github.com/AhmedJOUALLA/job-tracker-front.git](https://github.com/AhmedJOUALLA/job-tracker-front.git)
+cd job-tracker-front
+npm install
+cp .env.example .env
+npm run dev
